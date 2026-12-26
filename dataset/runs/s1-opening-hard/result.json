@@ -1,0 +1,30 @@
+{
+  "run_id": "s1-opening-hard",
+  "scenario_id": "S1",
+  "totalNotes": 128,
+  "judged": 128,
+  "perfect": 123,
+  "great": 1,
+  "good": 2,
+  "miss": 2,
+  "score": 124500,
+  "maxCombo": 95,
+  "accuracy": 97.27,
+  "rank": "S",
+  "fullCombo": false,
+  "allPerfect": false,
+  "completed": true,
+  "chart_id": "opening-hard",
+  "chart_file": "charts/opening/hard.json",
+  "chart_sha256": "0cae95dd4f090994bb1f950178dc352493800afd8d9f33e38c4f7ccf3cfd6f4b",
+  "chart_duration_ms": 93000,
+  "scripted_play": true,
+  "input_method": "Playwright real browser keyboard events",
+  "nonperfect_plan": {
+    "12": 65,
+    "17": 115,
+    "32": 190,
+    "37": 120,
+    "128": 200
+  }
+}

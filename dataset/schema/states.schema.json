@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lantern-beat:16697:states:1.0.0",
+  "title": "states.jsonl row",
+  "type": "object",
+  "required": ["frame_id", "t_monotonic_ms", "chart_time_ms", "score", "combo", "accuracy", "perfect", "great", "good", "miss", "judged", "paused", "screen", "sample_delta_ms"],
+  "properties": {
+    "frame_id": {"type": "integer", "minimum": 1},
+    "t_monotonic_ms": {"type": "number"},
+    "chart_time_ms": {"type": ["number", "null"]},
+    "score": {"type": ["integer", "null"], "minimum": 0},
+    "combo": {"type": ["integer", "null"], "minimum": 0},
+    "accuracy": {"type": ["number", "null"]},
+    "perfect": {"type": ["integer", "null"], "minimum": 0},
+    "great": {"type": ["integer", "null"], "minimum": 0},
+    "good": {"type": ["integer", "null"], "minimum": 0},
+    "miss": {"type": ["integer", "null"], "minimum": 0},
+    "judged": {"type": ["integer", "null"], "minimum": 0},
+    "paused": {"type": "boolean"},
+    "screen": {"type": "string"},
+    "sample_delta_ms": {"type": "number", "minimum": -34, "maximum": 34}
+  }
+}

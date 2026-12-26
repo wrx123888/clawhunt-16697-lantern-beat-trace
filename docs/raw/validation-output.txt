@@ -1,0 +1,12 @@
+Lantern Beat trace validator
+MANIFEST: 29028/29028 recorded files match
+PASS: 3/3 complete runs; finish verified against actual scores, scores and hit windows; preserved source clocks and images
+[S1] s1-opening-hard opening-hard | 9267 frames; timestamp cadence checks / 93255.359ms / 99.362 fps | state-to-frame max 33.954ms < 34ms | P/G/G/M 123/1/2/2 | 124500 97.27% S
+    ESTIMATED dropped capture frames: 39 source gaps >50ms: [(2, 95.005), (3, 270.11), (324, 79.979), (327, 109.979), (9260, 129.936), (9262, 47.428)]
+    frame checksums, schema values, final count, score/accuracy/combo, hit windows and PTS: {'stream': 'vp8', 'size': '1280x800', 'audio_tracks': 0, 'decoded_frames': 9267, 'container_pts_mismatches': 0, 'max_abs_pts_error_us': 498, 'video_sha256': 'c8a38c02f236d75df1a3924fde8f85b9dda0c481bdebb78e285ffb07c54454af', 'container_pts_origin_us': 0, 'screencast_pts_origin_us': 79922}
+[S2] s2-rain-normal-pause rain-normal | 9999 frames; timestamp cadence checks / 100655.457ms / 99.329 fps | state-to-frame max 33.243ms < 34ms | P/G/G/M 112/0/0/0 | 112000 100.0% S
+    ESTIMATED dropped capture frames: 53 source gaps >50ms: [(3, 79.99), (4, 275.007), (379, 79.981), (382, 110.02), (5564, 245.0), (9990, 125.035), (9991, 33.808), (9992, 31.246)]
+    frame checksums, schema values, final count, score/accuracy/combo, hit windows and PTS: {'stream': 'vp8', 'size': '1280x800', 'audio_tracks': 0, 'decoded_frames': 9999, 'container_pts_mismatches': 0, 'max_abs_pts_error_us': 500, 'video_sha256': 'b3330e9ae097f70b9e7d93b7674c364b410115b5fec1c650ef13dbb9a62dfa54', 'container_pts_origin_us': 0, 'screencast_pts_origin_us': 65013}
+[S3] s3-longstreet-expert longstreet-expert | 9693 frames; timestamp cadence checks / 97450.479ms / 99.456 fps | state-to-frame max 30.108ms < 34ms | P/G/G/M 300/0/0/0 | 300000 100.0% S
+    ESTIMATED dropped capture frames: 36 source gaps >50ms: [(3, 85.111), (4, 274.939), (319, 80.011), (322, 109.984), (893, 25.008), (9676, 30.011), (9679, 55.086), (9680, 64.942)]
+    frame checksums, schema values, final count, score/accuracy/combo, hit windows and PTS: {'stream': 'vp8', 'size': '1280x800', 'audio_tracks': 0, 'decoded_frames': 9693, 'container_pts_mismatches': 0, 'max_abs_pts_error_us': 500, 'video_sha256': '54a0b383bfe811373160cdf4f8cb9a664fbcfb2fbcee312d725464dee274fce4', 'container_pts_origin_us': 0, 'screencast_pts_origin_us': 104968}

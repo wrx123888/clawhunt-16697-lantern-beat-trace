@@ -1,0 +1,319 @@
+{
+  "runs": [
+    {
+      "run_id": "s1-opening-hard",
+      "scenario_id": "S1",
+      "chart_id": "opening-hard",
+      "chart": "snapshot/game/charts/opening/hard.json",
+      "chart_sha256": "0cae95dd4f090994bb1f950178dc352493800afd8d9f33e38c4f7ccf3cfd6f4b",
+      "chart_notes_verified": 128,
+      "perfect": 123,
+      "great": 1,
+      "good": 2,
+      "miss": 2,
+      "score": 124500,
+      "accuracy": 97.27,
+      "maxCombo": 95,
+      "rank": "S",
+      "fullCombo": false,
+      "allPerfect": false,
+      "frames": 9267,
+      "recorded_duration_ms": 93255.359,
+      "actual_average_fps": 99.362,
+      "nominal_event_fps": 60,
+      "normal_nominal_ms_count": 0,
+      "duplicate_timestamps_or_under_1ms": 0,
+      "estimated_dropped_source_frames": 39,
+      "source_gaps_over_50ms": [
+        [
+          2,
+          95.005
+        ],
+        [
+          3,
+          270.11
+        ],
+        [
+          324,
+          79.979
+        ],
+        [
+          327,
+          109.979
+        ],
+        [
+          9260,
+          129.936
+        ],
+        [
+          9262,
+          47.428
+        ]
+      ],
+      "capture_receive_span_over_state_span_pct": 100.0,
+      "max_state_frame_delta_ms": 33.954,
+      "median_state_frame_delta_ms": 0.922,
+      "p99_state_frame_delta_ms": 2.112,
+      "judgment_total": 128,
+      "all_judgments_hit_window_and_score_verified": true,
+      "all_input_target_grades_verified": true,
+      "unmatched_judgment_to_visible_play_state": 0,
+      "judgments_before_first_frame": 0,
+      "matched_judgment_nearby_state_instances": 892,
+      "min_nearby_state_instances_per_judgment": 4,
+      "unmatched_input_with_non_null_target": 0,
+      "input_records": 258,
+      "input_down_records": 127,
+      "input_up_records": 131,
+      "input_down_with_unbound_target": 127,
+      "frames_sha256": "42defe9dc0f308bf6497b53851725024dbb5cc3b4cc2ca2745f7da92e4d70523",
+      "inputs_sha256": "81e13b409ef624396f1f4a30dad142e82dfafccfa02af644dc60247258496fba",
+      "judgments_sha256": "2177e9543bd73e26d430a40dd5d50369ce3258a4b4997a98ed847cd0c8ef935a",
+      "states_sha256": "8a8b21a9c4424b3634e2d975337ecb3da1ff25d03cfea2e30e5fc4ee42c657ec",
+      "result_sha256": "c6f7ba92792d47188b87a5531a3711fed1c7667bb4e6ecae1e143e88c566b192",
+      "video": {
+        "stream": "vp8",
+        "size": "1280x800",
+        "audio_tracks": 0,
+        "decoded_frames": 9267,
+        "container_pts_mismatches": 0,
+        "max_abs_pts_error_us": 498,
+        "video_sha256": "c8a38c02f236d75df1a3924fde8f85b9dda0c481bdebb78e285ffb07c54454af",
+        "container_pts_origin_us": 0,
+        "screencast_pts_origin_us": 79922
+      },
+      "phase_timeline": [
+        {
+          "phase": "loading",
+          "ms_from_capture_start": 0.0
+        },
+        {
+          "phase": "play",
+          "ms_from_capture_start": 132.5
+        },
+        {
+          "phase": "result",
+          "ms_from_capture_start": 92976.6
+        }
+      ]
+    },
+    {
+      "run_id": "s2-rain-normal-pause",
+      "scenario_id": "S2",
+      "chart_id": "rain-normal",
+      "chart": "snapshot/game/charts/rain/normal.json",
+      "chart_sha256": "e300b4a451b66f7ce6f19d4d2757ebf683d15407abfca3d4e7ef3d04df561723",
+      "chart_notes_verified": 112,
+      "perfect": 112,
+      "great": 0,
+      "good": 0,
+      "miss": 0,
+      "score": 112000,
+      "accuracy": 100.0,
+      "maxCombo": 112,
+      "rank": "S",
+      "fullCombo": true,
+      "allPerfect": true,
+      "frames": 9999,
+      "recorded_duration_ms": 100655.457,
+      "actual_average_fps": 99.329,
+      "nominal_event_fps": 60,
+      "normal_nominal_ms_count": 0,
+      "duplicate_timestamps_or_under_1ms": 0,
+      "estimated_dropped_source_frames": 53,
+      "source_gaps_over_50ms": [
+        [
+          3,
+          79.99
+        ],
+        [
+          4,
+          275.007
+        ],
+        [
+          379,
+          79.981
+        ],
+        [
+          382,
+          110.02
+        ],
+        [
+          5564,
+          245.0
+        ],
+        [
+          9990,
+          125.035
+        ],
+        [
+          9991,
+          33.808
+        ],
+        [
+          9992,
+          31.246
+        ]
+      ],
+      "capture_receive_span_over_state_span_pct": 100.0,
+      "max_state_frame_delta_ms": 33.243,
+      "median_state_frame_delta_ms": 0.676,
+      "p99_state_frame_delta_ms": 2.466,
+      "judgment_total": 112,
+      "all_judgments_hit_window_and_score_verified": true,
+      "all_input_target_grades_verified": true,
+      "unmatched_judgment_to_visible_play_state": 0,
+      "judgments_before_first_frame": 0,
+      "matched_judgment_nearby_state_instances": 761,
+      "min_nearby_state_instances_per_judgment": 3,
+      "unmatched_input_with_non_null_target": 0,
+      "input_records": 230,
+      "input_down_records": 113,
+      "input_up_records": 117,
+      "input_down_with_unbound_target": 111,
+      "frames_sha256": "945769178d6f6f839738bcc88ef1394c6f0fc2cab794523d42577c56e4e5eb4f",
+      "inputs_sha256": "011d73e0bf0b70a55033b5d3dcb16b69734e152711eabe6e00ed4827210151c4",
+      "judgments_sha256": "35f26e43ed53814ddb87806bd49823ad51c30200dbe222da5b0f53b26a411ae9",
+      "states_sha256": "d1d567d4c298c8af633cddceadd528a5adb38b8a37a2a35a04b6c8bcfbb8c0f0",
+      "result_sha256": "500a0cb1dbd0359d1b7095079bd92bb98e36edf45b8c3892bdef71649e2b22fc",
+      "video": {
+        "stream": "vp8",
+        "size": "1280x800",
+        "audio_tracks": 0,
+        "decoded_frames": 9999,
+        "container_pts_mismatches": 0,
+        "max_abs_pts_error_us": 500,
+        "video_sha256": "b3330e9ae097f70b9e7d93b7674c364b410115b5fec1c650ef13dbb9a62dfa54",
+        "container_pts_origin_us": 0,
+        "screencast_pts_origin_us": 65013
+      },
+      "phase_timeline": [
+        {
+          "phase": "loading",
+          "ms_from_capture_start": 0.0
+        },
+        {
+          "phase": "play",
+          "ms_from_capture_start": 10.7
+        },
+        {
+          "phase": "paused",
+          "ms_from_capture_start": 56023.9
+        },
+        {
+          "phase": "play",
+          "ms_from_capture_start": 58088.1
+        },
+        {
+          "phase": "result",
+          "ms_from_capture_start": 100355.0
+        }
+      ]
+    },
+    {
+      "run_id": "s3-longstreet-expert",
+      "scenario_id": "S3",
+      "chart_id": "longstreet-expert",
+      "chart": "snapshot/game/charts/longstreet/expert.json",
+      "chart_sha256": "cc03d618d9177b7eddee7e796f3323fd392cb1424d52d1b335dbde834ce5b6d7",
+      "chart_notes_verified": 300,
+      "perfect": 300,
+      "great": 0,
+      "good": 0,
+      "miss": 0,
+      "score": 300000,
+      "accuracy": 100.0,
+      "maxCombo": 300,
+      "rank": "S",
+      "fullCombo": true,
+      "allPerfect": true,
+      "frames": 9693,
+      "recorded_duration_ms": 97450.479,
+      "actual_average_fps": 99.456,
+      "nominal_event_fps": 60,
+      "normal_nominal_ms_count": 0,
+      "duplicate_timestamps_or_under_1ms": 1,
+      "estimated_dropped_source_frames": 36,
+      "source_gaps_over_50ms": [
+        [
+          3,
+          85.111
+        ],
+        [
+          4,
+          274.939
+        ],
+        [
+          319,
+          80.011
+        ],
+        [
+          322,
+          109.984
+        ],
+        [
+          893,
+          25.008
+        ],
+        [
+          9676,
+          30.011
+        ],
+        [
+          9679,
+          55.086
+        ],
+        [
+          9680,
+          64.942
+        ]
+      ],
+      "capture_receive_span_over_state_span_pct": 100.0,
+      "max_state_frame_delta_ms": 30.108,
+      "median_state_frame_delta_ms": 0.272,
+      "p99_state_frame_delta_ms": 1.817,
+      "judgment_total": 300,
+      "all_judgments_hit_window_and_score_verified": true,
+      "all_input_target_grades_verified": true,
+      "unmatched_judgment_to_visible_play_state": 0,
+      "judgments_before_first_frame": 0,
+      "matched_judgment_nearby_state_instances": 2063,
+      "min_nearby_state_instances_per_judgment": 4,
+      "unmatched_input_with_non_null_target": 0,
+      "input_records": 602,
+      "input_down_records": 299,
+      "input_up_records": 303,
+      "input_down_with_unbound_target": 299,
+      "frames_sha256": "ccc9859addc673dee7fea2b8c76e7d757fc428b972f0cdacb60237ea93d95fde",
+      "inputs_sha256": "447d5203167ba195db66516eeb7da6c94d630dbd025de6e9f592b9f44ab6d60a",
+      "judgments_sha256": "406b6f1454eaa0254ae49ea76167833078133d693ab0a0359c0275ade07d8654",
+      "states_sha256": "67bfafd545ca7fa0b034bbee9c683331df9c9ec96c37d4a70d65066af3c37c7d",
+      "result_sha256": "9273cff7144d9cc75bad76c965d67939ec735a3a8b891357645c9c805e1ce9a1",
+      "video": {
+        "stream": "vp8",
+        "size": "1280x800",
+        "audio_tracks": 0,
+        "decoded_frames": 9693,
+        "container_pts_mismatches": 0,
+        "max_abs_pts_error_us": 500,
+        "video_sha256": "54a0b383bfe811373160cdf4f8cb9a664fbcfb2fbcee312d725464dee274fce4",
+        "container_pts_origin_us": 0,
+        "screencast_pts_origin_us": 104968
+      },
+      "phase_timeline": [
+        {
+          "phase": "loading",
+          "ms_from_capture_start": 0.0
+        },
+        {
+          "phase": "play",
+          "ms_from_capture_start": 11.4
+        },
+        {
+          "phase": "result",
+          "ms_from_capture_start": 97121.2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "title": "灯影节拍 · 独立中型项目游玩轨迹包",
+  "order_id": 16697,
+  "availability": {
+    "sets_available_for_this_order": 1,
+    "scenarios_per_set": 3
+  },
+  "runs": [
+    {
+      "run_id": "s1-opening-hard",
+      "scenario_id": "S1",
+      "chart": "charts/opening/hard.json",
+      "chart_id": "opening-hard",
+      "chart_sha256": "0cae95dd4f090994bb1f950178dc352493800afd8d9f33e38c4f7ccf3cfd6f4b",
+      "totalNotes": 128,
+      "perfect": 123,
+      "great": 1,
+      "good": 2,
+      "miss": 2,
+      "score": 124500,
+      "accuracy": 97.27,
+      "maxCombo": 95,
+      "rank": "S",
+      "pause_seconds": 0,
+      "capture_format": "runtime-synchronized-v2",
+      "frame_count": 9267,
+      "max_state_frame_delta_ms": 33.954
+    },
+    {
+      "run_id": "s2-rain-normal-pause",
+      "scenario_id": "S2",
+      "chart": "charts/rain/normal.json",
+      "chart_id": "rain-normal",
+      "chart_sha256": "e300b4a451b66f7ce6f19d4d2757ebf683d15407abfca3d4e7ef3d04df561723",
+      "totalNotes": 112,
+      "perfect": 112,
+      "great": 0,
+      "good": 0,
+      "miss": 0,
+      "score": 112000,
+      "accuracy": 100,
+      "maxCombo": 112,
+      "rank": "S",
+      "pause_seconds": 2,
+      "capture_format": "runtime-synchronized-v2",
+      "frame_count": 9999,
+      "max_state_frame_delta_ms": 33.243
+    },
+    {
+      "run_id": "s3-longstreet-expert",
+      "scenario_id": "S3",
+      "chart": "charts/longstreet/expert.json",
+      "chart_id": "longstreet-expert",
+      "chart_sha256": "cc03d618d9177b7eddee7e796f3323fd392cb1424d52d1b335dbde834ce5b6d7",
+      "totalNotes": 300,
+      "perfect": 300,
+      "great": 0,
+      "good": 0,
+      "miss": 0,
+      "score": 300000,
+      "accuracy": 100,
+      "maxCombo": 300,
+      "rank": "S",
+      "pause_seconds": 0,
+      "capture_format": "runtime-synchronized-v2",
+      "frame_count": 9693,
+      "max_state_frame_delta_ms": 30.108
+    }
+  ]
+}

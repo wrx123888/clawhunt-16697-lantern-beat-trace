@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lantern-beat:16697:judgments:1.0.0",
+  "title": "judgments.jsonl row",
+  "type": "object",
+  "required": ["seq", "note_id", "note_time_ms", "lane", "note_type", "judgement", "error_ms", "hit_chart_ms", "score", "finalized_at_chart_ms", "reason"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 0},
+    "note_id": {"type": "integer", "minimum": 1},
+    "note_time_ms": {"type": "number"},
+    "lane": {"type": "integer", "minimum": 0, "maximum": 3},
+    "note_type": {"enum": ["tap", "hold"]},
+    "judgement": {"enum": ["PERFECT", "GREAT", "GOOD", "MISS"]},
+    "error_ms": {"type": ["number", "null"]},
+    "hit_chart_ms": {"type": ["number", "null"]},
+    "score": {"enum": [1000, 700, 400, 0]},
+    "finalized_at_chart_ms": {"type": "number"},
+    "reason": {"type": "string"}
+  }
+}

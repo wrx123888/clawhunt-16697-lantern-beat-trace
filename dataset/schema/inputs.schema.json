@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lantern-beat:16697:inputs:1.0.0",
+  "title": "inputs.jsonl row",
+  "type": "object",
+  "required": ["seq", "t_monotonic_ms", "chart_time_ms", "key", "code", "direction", "lane", "target_note_id", "scripted"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 0},
+    "t_monotonic_ms": {"type": "number"},
+    "chart_time_ms": {"type": "number"},
+    "key": {"enum": ["D", "F", "J", "K", "P"]},
+    "code": {"type": "string"},
+    "direction": {"enum": ["down", "up"]},
+    "lane": {"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+    "target_note_id": {"type": ["integer", "null"]},
+    "hold_grade": {"type": ["string", "null"]},
+    "delta_ms": {"type": ["number", "null"]},
+    "scripted": {"const": true}
+  }
+}

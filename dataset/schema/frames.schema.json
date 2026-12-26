@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lantern-beat:16697:frames:1.0.0",
+  "title": "frames.jsonl row",
+  "type": "object",
+  "required": ["frame_id", "pts_us", "t_monotonic_ms", "image", "sha256"],
+  "properties": {
+    "frame_id": {"type": "integer", "minimum": 1},
+    "pts_us": {"type": "integer"},
+    "t_monotonic_ms": {"type": "number"},
+    "source_timestamp_s": {"type": "number"},
+    "image": {"type": "string", "pattern": "^frames/[0-9]{8}\\.jpg$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "bytes": {"type": "integer", "minimum": 1}
+  }
+}
