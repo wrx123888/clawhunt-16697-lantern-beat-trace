@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>灯影节拍 · 判定抽查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1924;color:#eff3e9;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:3.5vh auto;padding:0 22px}header,nav,footer,.split{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:10px 0 24px} small,label,dt,p{font-size:14px;color:#bfd0d7}
+small,b,output{font-variant-numeric:tabular-nums;color:#ffc779}nav{margin-bottom:18px;justify-content:flex-start}nav output{margin-left:auto}label{display:grid;gap:6px}
+select,button,input{border:1px solid #506573;min-height:42px;font:inherit;padding:6px 12px;background:#192d3c;color:white;border-radius:7px}
+button{cursor:pointer}button:hover,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ffc779}
+button:disabled{opacity:.45;cursor:auto}input[type=range]{width:100%;padding:0;accent-color:#ffb45d}input[type=number]{width:7em}
+article{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);border:1px solid #32475a;border-radius:12px;overflow:hidden;background:#142635}
+figure{margin:0;align-self:center}img{display:block;width:100%;aspect-ratio:1.6;object-fit:contain}figcaption{font-size:13px;padding:12px 16px;color:#bfd0d7}
+aside{padding:18px}h2{font-size:24px;margin:0;color:#8ee8d4}dl{margin-bottom:0}dl div{border-top:1px solid #345063;display:flex;gap:10px;justify-content:space-between;padding:6px 0}dd{font:14px/1.6 ui-monospace,monospace;text-align:right;margin:0}
+details{margin-top:20px}summary{cursor:pointer}code{font-size:12px;overflow-wrap:anywhere}#empty{color:#ffc779} [hidden]{display:none!important}
+@media(max-width:760px){article{grid-template-columns:1fr}main{padding:0 14px}nav{gap:8px}select{max-width:180px}small{font-size:12px}header{gap:4px}}
+</style>
+<main>
+<header><small>LANTERN BEAT　/　16697</small><small>3 场景　·　540 判定　·　536 次精确关联</small></header>
+<h1>灯影节拍 <span style="font-weight:400">/ 判定抽查</span></h1>
+<nav aria-label="抽查范围">
+<label>场景<select id="scene"><option value="">全部场景</option><option value="s1">S1 · Opening</option><option value="s2">S2 · Rain</option><option value="s3">S3 · Longstreet</option></select></label>
+<label>筛选<select id="filter"><option value="">全部判定</option><option value="gap">未匹配按下</option><option value="hold">长按</option><option>PERFECT</option><option>GREAT</option><option>GOOD</option><option>MISS</option></select></label>
+<label>音符编号<input id="note" type="number" min="1" max="300" placeholder="1–300"></label>
+<output aria-live="polite" id="pos"></output></nav>
+<p id="empty" hidden>没有符合条件的记录。请清空编号或调整筛选。</p>
+<article id="panel"><figure><img id="photo" alt=""><figcaption id="caption"></figcaption></figure>
+<aside><div class="split"><h2 id="grade"></h2><b id="id"></b></div><dl id="facts"></dl></aside></article>
+<input type="range" id="seek" aria-label="在筛选结果中定位判定" min="0" max="539" value="0">
+<footer><button id="prev">← 上一条</button><button id="exceptions">查看 4 条例外</button><button id="next">下一条 →</button></footer>
+<p>缩略图取自判定计数首次达到该行的配对帧。状态与画面允许相差 34 ms，画面文字可能稍后才更新，相邻判定也可能共用同一帧。左右方向键可逐条查看。</p>
+<p>精确关联要求按下事件与判定命中的轨道、谱面毫秒同时相同。MISS 没有成功命中，S2 和 S3 的末音有判定但缺少按下记录。未以计划按键补值。</p>
+<details id="source"><summary>原始记录位置和图像 SHA-256</summary><code id="path"></code></details>
+<noscript>此离线查看页需要 JavaScript，也可直接查阅 dataset/note-links.csv。</noscript>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const by=id=>document.getElementById(id);
+let set=[], index=0;
+function selectRows(){
+  const scene=by("scene").value, f=by("filter").value, n=by("note").value;
+  set=data.rows.filter(x=>x.run_id.startsWith(scene)&&(!n||x.note_id===Number(n))&&
+      (!f||(f==="gap"?x.link!=="exact":f==="hold"?x.kind===f:x.verdict===f)));
+  draw(0);
+}
+function draw(i){
+  index=Math.max(0,Math.min(set.length-1,i));
+  const x=set[index], atEnd=index>=set.length-1;
+  by("pos").textContent=(x?index+1:0)+" / "+set.length;
+  by("panel").hidden=by("source").hidden=!x;
+  by("empty").hidden=!!x;by("prev").disabled=index===0;by("next").disabled=atEnd;
+  by("seek").max=Math.max(0,set.length-1);by("seek").value=index;by("seek").disabled=set.length<2;
+  if(!x)return;
+  const run=x.run_id.slice(0,2).toUpperCase(), hit=x.input_seq!==null;
+  by("photo").src="data:image/jpeg;base64,"+data.images[x.sha256];
+  by("photo").alt=run+" 第 "+x.frame_id+" 帧";
+  by("caption").textContent=x.run_id+"　/　帧 "+x.frame_id+"　/　录像 "+(x.video_ms/1000).toFixed(3)+" s";
+  by("grade").textContent=x.verdict;by("id").textContent=run+" · #"+x.note_id+" "+x.kind;
+  by("facts").replaceChildren();
+  for(const [l,v] of [
+      ["音符时刻 · 轨道",x.note_ms+" ms · "+x.lane],
+      ["按下 · 输入序号",hit?x.key+" · "+x.input_seq:x.link==="miss"?"未命中":"缺失按下记录"],
+      ["按下最近帧",x.input_frame??"—"],["引擎命中 · 误差",x.hit_ms===null?"—":x.hit_ms+" ms · "+x.error_ms+" ms"],
+      ["结算 · 首次观察",x.final_ms+" → "+x.state_chart_ms+" ms"],
+      ["状态 − 画面",x.state_frame_ms+" ms"],["本音符 · 采样累计",x.awarded+" · "+x.cumulative]]){
+    const row=document.createElement("div"),key=document.createElement("dt"),val=document.createElement("dd");
+    key.textContent=l;val.textContent=v;row.append(key,val);by("facts").append(row);
+  }
+  by("path").textContent="dataset/runs/"+x.run_id+"/  ·  judgments.jsonl:"+(x.judgment_seq+1)+
+    (hit?"  ·  inputs.jsonl:"+(x.input_seq+1):"")+"  ·  frames.jsonl / states.jsonl:"+x.frame_id+
+    "  ·  "+x.image+"  ·  SHA-256 "+x.sha256;
+}
+for(const id of ["scene","filter","note"])by(id).oninput=selectRows;
+by("prev").onclick=()=>draw(index-1);by("next").onclick=()=>draw(index+1);
+by("seek").oninput=e=>draw(Number(e.target.value));
+by("exceptions").onclick=()=>{by("filter").value="gap";by("scene").value=by("note").value="";selectRows()};
+document.addEventListener("keydown",e=>{if(!/INPUT|SELECT/.test(e.target.tagName)&&["ArrowLeft","ArrowRight"].includes(e.key)){
+  e.preventDefault();draw(index+(e.key==="ArrowLeft"?-1:1));
+}});
+selectRows();
+</script></html>

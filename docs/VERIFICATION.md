@@ -6,7 +6,11 @@
 
 环境：Windows 11；Python 3.12.10；PyAV 19.0.2；Pillow 13.0.0；Node.js v22.24.0；Google Chrome 158.0.8127.108；所有成片为 1280×800 VP8/WebM、无音轨。
 
-## 复验命令（包根目录）
+## 只读复验（2027-01-02 增补）
+
+`python tools/inspect_trace.py` 复算按键、判定和状态。再用 `python tools/validate_trace.py` 检查全包、逐帧视频、时钟与分数。新增输出包含 536 个精确匹配、2 个 MISS、2 个缺少按下的命中。派生数据和边界见 [抽查说明](spot-check.md)。
+
+## 原始制作命令（仅在副本中使用，会写入证据文件）
 
 ```powershell
 python tools/build_final_summary.py
@@ -42,7 +46,7 @@ PASS: 3/3 complete runs; finish verified against actual scores, scores and hit w
 
 - `MANIFEST.sha256` 记录除自身外全部文件；生成清单后又以只读方式运行 `tools/validate_trace.py`，输出 `MANIFEST: <N>/<N> recorded files match` 并退出 0（该次 stdout 保存在包旁的 `16697-validation-after-manifest.txt`），清单自身不包含在清单内。
 - 3 个 WebM 各 decoded_frames 与 `frames.jsonl` 帧数严格相等；VP8、1280×800、无音轨。
-- WebM 容器只提供毫秒时间戳：每个解码帧的 PTS 与源 `frames.jsonl.pts_us` 四舍五入到最接近毫秒后逐帧相符（允许最多 500µs；实际最大 498/500/500µs）。未量化的 Chrome screencast 源 PTS 仍保留在 `frames.jsonl` 与 `dataset/alignment.csv`。校验器会拒绝超过 500µs 的误差。
+- WebM 容器只提供毫秒时间戳：每个解码帧的 PTS 与源 `frames.jsonl.pts_us` 减去本场首帧 PTS 后四舍五入到最接近毫秒后逐帧相符（允许最多 500µs；实际最大 498/500/500µs）。未量化的 Chrome screencast 源 PTS 仍保留在 `frames.jsonl` 与 `dataset/alignment.csv`。校验器会拒绝超过 500µs 的误差。
 - `dataset/alignment.csv` 有 28,959 行；三个 run 的行数、序号、源 PTS、最大状态-帧偏差与 `scenarios.json` 及原始 JSONL 一致。
 - 生成的 `docs/raw/validation-log.json` 保存逐项机读统计；`docs/raw/encode-video.txt` 保存最终编码摘要。
 
@@ -51,4 +55,4 @@ PASS: 3/3 complete runs; finish verified against actual scores, scores and hit w
 - 3 个 run 由 Python Playwright 驱动本机 Chrome，在真实游戏页面用真实按键输入；`autoPlay=false`，不是引擎自动打分，也不是渲染动画或手填结果表。S1 在录制前预先保存有意的偏移表，由引擎的实际判定产生非 PERFECT/MISS；S2 实测 P 键暂停并恢复；S3 全 PERFECT。
 - 状态 HUD 来自同页只读探针，与 Chrome screencast 是两条采集路径；对齐误差上限为 34ms，实测最大 33.954/33.243/30.108ms，不宣称零延迟。源 screencast 存在少量掉帧/长间隔，原始 gap 和估计掉帧数在 `docs/raw/validation-log.json` 与 `capture_meta.json` 诚实保留，不补造帧。
 - 视频无音轨（不伪称有录屏声音）；这是 3 个脚本化场景/1 套的轨迹包，不是真人试玩、全曲包通关证明或商业效果证明。
-- 最终打包前的旧版验证输出/失败排查记录不包含在 MANIFEST；交付以本文件和 `docs/raw/validation-output.txt` 的最终退出码 0 为准。
+- 最终打包前的旧版验证输出/失败排查记录不包含在 MANIFEST；原始输出保留在 `docs/raw/validation-output.txt`，新增检查以当前脚本和索引为准。

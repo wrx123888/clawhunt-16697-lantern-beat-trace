@@ -295,16 +295,24 @@ def main():
     print('Lantern Beat trace validator', flush=True)
     # No root-relative checksum is trusted until independent artifact integrity has run.
     manifest = project / 'MANIFEST.sha256'
+    check(manifest.is_file(), 'MANIFEST missing')
     if manifest.exists():
+        listed = set()
         count = 0
         for raw in manifest.read_text(encoding='utf-8').splitlines():
             if not raw.strip():
                 continue
             sig, rel = raw.split('  ', 1)
+            check(rel not in listed and rel != 'MANIFEST.sha256', 'Duplicate/self manifest entry')
+            listed.add(rel)
             p = project / rel
             check(p.is_file() and p.resolve().is_relative_to(project), f'MANIFEST: missing or invalid path {rel}')
             check(digest(p) == sig, f'MANIFEST: checksum differs for {rel}')
             count += 1
+        actual = {p.relative_to(project).as_posix() for p in project.rglob('*')
+                  if p.is_file() and p != manifest and
+                  not {'.git', '__pycache__'}.intersection(p.relative_to(project).parts)}
+        check(actual == listed, 'MANIFEST coverage differs: ' + str(sorted(actual ^ listed)[:4]))
         print(f'MANIFEST: {count}/{count} recorded files match')
     scenarios = read_json(project / 'dataset' / 'scenarios.json')
     entries = scenarios['runs']
@@ -312,6 +320,8 @@ def main():
     check({e['scenario_id'] for e in entries} == {'S1','S2','S3'}, 'expected exactly S1/S2/S3')
     check(scenarios['availability'] == {'sets_available_for_this_order':1, 'scenarios_per_set':3}, 'must not invent inventory')
     results = [check_run(project, e, bool(args.skip_video)) for e in entries]
+    from inspect_trace import run as inspect_run
+    inspect_run(project)
     if args.skip_video:
         check(all(e.get('capture_format') == 'runtime-synchronized-v2' for e in entries), 'capture format not yet finalized')
     if not args.skip_video:
@@ -323,6 +333,10 @@ def main():
             for srcfile, key in [('frames.jsonl','frames_sha256'),('states.jsonl','states_sha256'),('inputs.jsonl','inputs_sha256'),('judgments.jsonl','judgments_sha256')]:
                 ff = read_jsonl(project/'dataset'/'runs'/r['run_id']/srcfile)
                 check(len(rr) == r['frames'] and rr[0]['run_id']==r['run_id'], 'CSV missing/incorrect row for run')
+                if srcfile == 'states.jsonl':
+                    check(all(float(a['t_monotonic_ms']) == s['t_monotonic_ms'] and
+                              float(a['state_frame_delta_ms']) == s['sample_delta_ms']
+                              for a, s in zip(rr, ff, strict=True)), 'CSV state clock or signed delta differs')
                 if srcfile in ('frames.jsonl', 'states.jsonl'):
                     check([x['frame_id'] for x in ff] == list(range(1, r['frames']+1)), f'CSV/Trace {srcfile} frame sequence differs')
                 else:
@@ -349,7 +363,7 @@ def main():
     if args.skip_video:
         print('DATA/METADATA CHECK ONLY: video decoding not checked. Do not report this mode as complete final validation.')
     resolved = sorted(project.rglob('*'))
-    violations = [p.as_posix() for p in resolved if p.is_file() and (p.name in {'.env','quickstart_response.json','login_attempt.json'} or '.trace-profile' in p.parts or p.suffix in {'.log','.pem'} and p.name!='validation.log')]
+    violations = [p.as_posix() for p in resolved if p.is_file() and '.git' not in p.relative_to(project).parts and (p.name in {'.env','quickstart_response.json','login_attempt.json'} or '.trace-profile' in p.parts or p.suffix in {'.log','.pem'} and p.name!='validation.log')]
     check(not violations, 'unexpected auxiliary/log/secret files in deliverable tree: ' + ', '.join(violations))
     dump_log(results, args.write_log)
     return 0
@@ -357,6 +371,6 @@ def main():
 if __name__ == '__main__':
     try:
         raise SystemExit(main())
-    except AssertionError as exc:
+    except (AssertionError, ValueError, OSError, KeyError) as exc:
         print('FAIL:', exc, file=sys.stderr)
         raise SystemExit(1)

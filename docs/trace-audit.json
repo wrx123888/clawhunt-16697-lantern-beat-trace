@@ -1,0 +1,84 @@
+[
+  {
+    "run": "s1-opening-hard",
+    "chart_sha256": "0cae95dd4f090994bb1f950178dc352493800afd8d9f33e38c4f7ccf3cfd6f4b",
+    "frames": 9267,
+    "inputs": 258,
+    "directions": {
+      "down": 127,
+      "up": 131
+    },
+    "judgments": 128,
+    "links": {
+      "exact": 126,
+      "miss": 2
+    },
+    "unpaired_lane_down_seq": [
+      62
+    ],
+    "max_abs_nearest_input_frame_ms": 6.646,
+    "max_judgment_observation_lag_ms": 9,
+    "distinct_result_frames": 122,
+    "result_screen_samples": 12,
+    "capture_drain_ms": 232.895,
+    "first_pts_us": 79922,
+    "pause": null
+  },
+  {
+    "run": "s2-rain-normal-pause",
+    "chart_sha256": "e300b4a451b66f7ce6f19d4d2757ebf683d15407abfca3d4e7ef3d04df561723",
+    "frames": 9999,
+    "inputs": 230,
+    "directions": {
+      "down": 113,
+      "up": 117
+    },
+    "judgments": 112,
+    "links": {
+      "exact": 111,
+      "no_keydown": 1
+    },
+    "unpaired_lane_down_seq": [],
+    "max_abs_nearest_input_frame_ms": 7.343,
+    "max_judgment_observation_lag_ms": 9,
+    "distinct_result_frames": 111,
+    "result_screen_samples": 15,
+    "capture_drain_ms": 246.783,
+    "first_pts_us": 65013,
+    "pause": {
+      "key_down_seq": [
+        128,
+        130
+      ],
+      "first_frame": 5562,
+      "last_frame": 5758,
+      "samples": 197,
+      "between_inputs_ms": 2059.9,
+      "chart_ms": 53009,
+      "score": 64000
+    }
+  },
+  {
+    "run": "s3-longstreet-expert",
+    "chart_sha256": "cc03d618d9177b7eddee7e796f3323fd392cb1424d52d1b335dbde834ce5b6d7",
+    "frames": 9693,
+    "inputs": 602,
+    "directions": {
+      "down": 299,
+      "up": 303
+    },
+    "judgments": 300,
+    "links": {
+      "exact": 299,
+      "no_keydown": 1
+    },
+    "unpaired_lane_down_seq": [],
+    "max_abs_nearest_input_frame_ms": 10.987,
+    "max_judgment_observation_lag_ms": 9,
+    "distinct_result_frames": 278,
+    "result_screen_samples": 23,
+    "capture_drain_ms": 268.156,
+    "first_pts_us": 104968,
+    "pause": null
+  }
+]

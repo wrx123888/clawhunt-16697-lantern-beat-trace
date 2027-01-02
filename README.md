@@ -1,7 +1,9 @@
 # 灯影节拍 · 独立中型项目游玩轨迹包
 
-ClawHunt 订单 **#16697**（游玩轨迹·独立中型项目·困难）的交付。  
-本包把原创四轨节奏游戏《灯影节拍》的一个可复现困难谱面运行过程，做成一套可核对、可回放、可定位的游玩轨迹：**3 个真实 Chrome 场景、28,959 帧同步画面、28,959 条状态与 3 份完整判定/输入记录**。
+ClawHunt 订单 **#16697** · 独立中型项目 · 游玩轨迹 · 订单难度中等。三张谱面分别使用困难、中等、专家档。
+**[抽查六个案例](docs/spot-check.md) · [下载离线查看页](inspect.html) · [逐条判定](dataset/note-links.csv) · [逐条输入](dataset/input-links.csv) · [验收表](docs/acceptance-matrix.md)**
+
+原创四轨节奏游戏《灯影节拍》共 3 个真实 Chrome 场景，28,959 帧和同量状态，1,090 条输入事件，540 条判定。按下精确关联 536 条，另有 2 个 MISS、2 个末音缺少按下记录。2027-01-02 增补索引及证据复算，保留原始录制。查看页需要单独下载后在本机打开。
 
 ## 一眼看懂
 
@@ -9,7 +11,7 @@ ClawHunt 订单 **#16697**（游玩轨迹·独立中型项目·困难）的交�
 - 看三个场景的分数与文件绑定：`dataset/scenarios.json`。
 - 每个场景都有：`video.webm`、`frames.jsonl`、`states.jsonl`、`inputs.jsonl`、`judgments.jsonl`、`result.json`、`capture_meta.json`、`frames/00000001.jpg…`。
 - 快速复核：在包根目录运行 `python tools/validate_trace.py`（需要本机 Python、PyAV、Pillow；无需联网）。
-- 复跑原始采集：`python tools/record_real_chrome.py s1 s2 s3`（需要本机 Chrome 和 Playwright；不是提交给评审必跑项）。
+- 如需重新采集，请先复制全包到单独的工作目录。采集会移动旧 run 并生成新记录。命令为 `python tools/record_real_chrome.py s1 s2 s3`（需要本机 Chrome 和 Playwright；不是提交给评审必跑项）。
 - **材料性质**：这是脚本化真实键盘输入的游戏游玩取证，不是真人试玩，也不是渲染动画；没有声称商业价值、真人操作手感或全曲包。
 
 ## 三场景与实测结果
@@ -18,7 +20,7 @@ ClawHunt 订单 **#16697**（游玩轨迹·独立中型项目·困难）的交�
 |---|---|---:|---|---:|---:|---:|---|---:|---:|
 | S1 | opening / hard | 128 | 123 / 1 / 2 / 2 | 124,500 | 97.27% | 95 | S | 9,267 | 33.954 ms |
 | S2 | rain / normal（暂停一次） | 112 | 112 / 0 / 0 / 0 | 112,000 | 100% | 112 | S | 9,999 | 33.243 ms |
-| S3 | longstreet / expert | 300 | 300 / 0 / 0 / 0 | 300,000 | 100% | 300 | S | 9,693 | 30.108 ms |
+S1 记录预设偏移后的实际判定。S2 在谱面 53,009 ms 暂停再恢复。S3 完成 300 音符并记录 602 个事件，含末尾清理抬键。三场景均从歌曲列表进入，autoPlay=false。
 
 S1 的判定差异不是 P 图或手填：最后一击、两个弱拍和 hold 释放等偏移在录制前写入 `capture_meta.json` 的计划，由真实键盘事件触发实际判定，因而留下 GREAT/GOOD/MISS。S2 在谱面约 53,009 ms 处按下真实 `P` 键暂停约 2.05 秒，再按 `P` 继续，直到结算屏。S3 用 600 次真实键盘按下/抬起完成 300 音符长谱。三场景均为 `autoPlay=false`，由歌曲列表实际点击进入。
 
@@ -31,7 +33,7 @@ S1 的判定差异不是 P 图或手填：最后一击、两个弱拍和 hold �
 | `dataset/runs/<run_id>/video.webm` | WebM/VP8 | 真实 Chrome `Page.startScreencast` JPEG 按原 PTS 编码（WebM 毫秒量化），无重定时、无音轨 |
 | `dataset/runs/<run_id>/frames.jsonl` | JSONL | 每帧 `frame_id, pts_us, t_monotonic_ms, source_timestamp_s, image, sha256` |
 | `dataset/runs/<run_id>/states.jsonl` | JSONL | 与每一帧严格 1:1 的 HUD 状态快照（时间、分数、连击、准确率、判定计数、暂停） |
-| `dataset/runs/<run_id>/inputs.jsonl` | JSONL | 真实浏览器按键：单调时间、谱面时间、键、方向、目标音符、lane、hold 判定 |
+| `dataset/runs/<run_id>/inputs.jsonl` | JSONL | 按键事件的单调时间、谱面时间、键名、方向、lane。目标音符等可空字段在本批未提供关联值 |
 | `dataset/runs/<run_id>/judgments.jsonl` | JSONL | 引擎对每个谱面音符的最终判定、误差、分数、结算时间、原因 |
 | `dataset/runs/<run_id>/result.json` | JSON | 结算屏对应的观察结果读数，并绑定谱面哈希和输入方式 |
 | `dataset/runs/<run_id>/capture_meta.json` | JSON | 原始采集参数、Chrome/采集版本、时钟锚点、计划偏移、暂停事实、对齐统计、事件、错误 |
@@ -62,13 +64,13 @@ python tools/validate_trace.py
 ## 轨迹如何读
 
 一条帧记录不是孤立截图，而是四轴对齐：
-
-1. `frames.jsonl.frame_id` 与 `states.jsonl.frame_id` 同号，逐帧一条；
+2. 每个 run 的源 pts_us 以编码前候选帧时钟为基准，保留首帧并非零。录像毫秒位置为 round((pts_us − 本场首帧 pts_us) / 1000)，量化误差 ≤500 µs。
+3. 保留的 source_timestamp_s、source_monotonic_timestamp_s 都是相对页面时钟的秒数，乘 1000 得帧 t_monotonic_ms。alignment.csv 中同名 t_monotonic_ms 属于配对状态。
 2. `pts_us` 是该帧相对首帧的源展示时间（微秒）；WebM 容器时间戳以毫秒存储，与源值四舍五入到最接近的毫秒（最大误差 ≤500µs，原微秒值保留在 `frames.jsonl`）；
 3. `t_monotonic_ms` 是页面 `performance.now()` 时钟；`t_monotonic_ms = 源取帧时间戳×1000 − performance.timeOrigin`，保留原 screencast 时钟；
 4. `inputs.chart_time_ms` 和 `judgments.hit_chart_ms` 是同一场游戏在 `chartTimeMs` 上的输入/命中时刻。`sample_delta_ms` 是该帧选到的 HUD 快照与帧采集时间的差（全部 |δ|≤34 ms）。
 
-暂停期间 `chart_time_ms` 不变，`t_monotonic_ms` 继续走；`pause_keydown` / `resume_keydown` 与 `states.paused` 可查；`capture_meta.seconds` 仅记录实际暂停的近 2 秒，不把暂停时间算作游戏时长。**34 ms 是承诺的上限，不是调成的常见值**：元数据给出每场景实际最大偏差。完整维护人/审阅者可以只拿 `alignment.csv + frames.jsonl + states.jsonl` 定位任何一帧。
+暂停期间 `chart_time_ms` 不变，`t_monotonic_ms` 继续走；`pause_keydown` / `resume_keydown` 与 `states.paused` 可查；`capture_meta.pause_seconds` 为配置值，实测按下间隔见 `docs/trace-audit.json`，不把暂停时间算作游戏时长。**34 ms 是承诺的上限，不是调成的常见值**：元数据给出每场景实际最大偏差。完整维护人/审阅者可以只拿 `alignment.csv + frames.jsonl + states.jsonl` 定位任何一帧。
 
 ## 版本、来源、授权与边界
 

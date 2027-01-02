@@ -7,12 +7,12 @@
 ## 时钟与锚点
 
 1. **浏览器单调钟**：页面 `performance.now()`，单位 ms。不随系统时间/时区跳变。
-2. **screencast 帧时钟**：CDP `Page.screencastFrame.metadata.timestamp` 为 Unix 秒；映射 `t_monotonic_ms = timestamp*1000 − performance.timeOrigin`（timeOrigin 在导航前读取）。保留 `source_timestamp_s` 与 `source_monotonic_timestamp_s`；不取“消息到达 Node 的时间”冒充拍摄时间。
-3. **展示时间**：`pts_us = round((t_monotonic_ms − 参考时间) × 1000)`，参考时间是 S1 的计分输入前一个画面时刻；对每一 run 首帧归零编码。`encode_video.py` 把源 `pts_us` 四舍五入到最接近的毫秒后写入 VP8/WebM 容器（WebM 的毫秒分辨率），不重采样、不恒定帧率补齐。未量化的源微秒值保留在 `frames.jsonl`，实测最大量化误差 500µs。
+2. **画面时钟**　采集端将 CDP 时钟转换到页面相对时间。落盘的 source_timestamp_s 与 source_monotonic_timestamp_s 都等于帧 t_monotonic_ms / 1000。不能再减一次 timeOrigin。alignment.csv 的 t_monotonic_ms 取自配对状态，减去有符号 state_frame_delta_ms 即可还原帧时刻，受毫秒小数位舍入影响。
+3. **展示时间**　pts_us 以各自采集候选帧的起点为基准。保留首帧为 79,922 / 65,013 / 104,968 µs。录像毫秒位置 = round((pts_us − 本场保留首帧 pts_us) / 1000)。保持可变帧率，最大量化误差 500 µs。
 4. **游戏谱面时间**：`chartTimeMs` 由游戏引擎按自己的 `startPerf`/暂停补偿计算；`inputs.chart_time_ms`、`judgments.hit_chart_ms`、`states.chart_time_ms` 使用该时钟。
-   `states.chart_time_ms` 只在 `play` 画面有值；暂停时不前进，恢复时计入暂停间隔。
-5. **真实输入时间**：`inputs.t_monotonic_ms` 是 `keydown/keyup` 事件到达页面的 `performance.now()`；`inputs.seq` 保持事件顺序，`target_note_id` 仅由观察者按引擎当时的待判定状态读取，不改写引擎。
-6. **结算屏**：游戏到达 `screen=result` 后，除 `startScreencast` 原帧，还用 `Page.captureScreenshot` 独立抓一次真实 result 画面（保存为 `frames/native-result_*.jpg`）；最终帧保留到结果出现后至少 1 秒。
+   结算屏也可能保留最终的谱面时间。暂停时该时钟不前进，恢复时扣除暂停间隔。
+5. **输入时间**　inputs.t_monotonic_ms 为观测到事件的时刻。此次 target_note_id 均为空。逐条关联规则、偏差和例外见 [复核样例](spot-check.md)。
+6. **结算屏**　采集目标等待窗口 1 秒。实际留存以 capture_meta.json 的 capture_drain_ms 为准，三个场景分别为 232.895 / 246.783 / 268.156 ms。独立截图使用常规帧名，frames.jsonl 中 capture_method=Page.captureScreenshot 的帧号依次为 9262、9992、9682。
 
 ## 帧与状态的一一对应
 
@@ -23,8 +23,8 @@
 
 ## 暂停与取消帧
 
-- S2 在真实谱面约 53,009 ms 处发 `keydown P`，`states.paused=true` 时暂停真实继续约 2.049 s，再发 `P` 恢复；`capture_meta.events` 有 `pause_keydown`/`resume_keydown`，`capture_meta.pause` 有暂停/恢复时的真实时间与 chartTime。暂停期间 `screencast` 没有停止：真实帧照常编码，state 的 chartTime/分数保持不变，单调时间继续。视频时间轴因此同样包含这约 2 秒，不从录像中删除。
-- `result_at` 结算后额外等待 1 s 再停 `Page.stopScreencast`；`frames` 包含结算屏帧，故 `last state=result` 与 `result.json` 一致。
+- S2 的 P 键两次按下相距 2,059.9 ms。197 条 paused=true 的 play 状态样本跨 2,053.7 ms，谱面保持 53,009 ms，单调时钟与视频继续。可查 inputs、states、capture_meta.events 和 [复算摘要](trace-audit.json)。
+- 三个场景结算状态分别为 12 / 15 / 23 帧。最后的 result 与保存的引擎计分一致。
 - 采集排错中的不完整/较早尝试均移出最终 run 目录并在打包前删除；它们不作为交付证据。
 
 ## 判定、输入和分数的核验
@@ -35,7 +35,7 @@
 - 复算 `judgments` 的 PERFECT/GREAT/GOOD/MISS 窗口（±45/90/135）、分数权重（1000/700/400/0）、准确率、最大连击、评级和总计；
 - 对照 `scenarios.json` 与 `result.json`，检验输入/状态/结果时间轴、暂停与结算一致；
 - 用 PyAV 解码 `video.webm` 的全部帧，确认容器毫秒 PTS 与 `frames.jsonl.pts_us` 逐帧四舍五入相符（最大误差 ≤500µs），确认无音轨、1280×800；
-- 抽查 `alignment.csv` 的行、三场景总数与每场景最大偏差。
+- 逐行核对 `alignment.csv` 的行、三场景总数与每场景最大偏差。
 
 ## 边界
 
